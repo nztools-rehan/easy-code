@@ -23,7 +23,7 @@ show "Hello,", name
 Requires Python 3.9+.
 
 ```bash
-git clone https://github.com/<username>/easy-code.git
+git clone https://github.com/nztools-rehan/easy-code.git
 cd easy-code
 pip install -e .
 ec run examples/halo.ec
