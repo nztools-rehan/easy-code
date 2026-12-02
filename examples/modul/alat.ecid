@@ -1,0 +1,4 @@
+tetap pi = 3.14
+
+fungsi luas_lingkaran(r)
+    beri pi * r * r
