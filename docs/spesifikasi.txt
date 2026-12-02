@@ -1,0 +1,147 @@
+================================================================================
+SPESIFIKASI PROYEK: EASY CODE (ec)
+Konsep Bahasa Pemrograman Ramah Pemula & All-in-One Runtime
+================================================================================
+
+1. RINGKASAN & VISI PROYEK
+--------------------------------------------------------------------------------
+Easy Code (disingkat "ec") adalah konsep bahasa pemrograman baru sekaligus 
+all-in-one runtime (terinspirasi dari Bun) yang dirancang untuk memangkas 
+kerumitan sintaks pemrograman tradisional. 
+
+Tujuan utama proyek ini adalah:
+- Ramah Pemula (Low Barrier to Entry): Menghilangkan boilerplate, tanda baca 
+  rumit, dan aturan ketat sehingga orang yang belum pandai coding dapat 
+  langsung menulis dan memahami alur logika program dengan mudah.
+- Dukungan Bahasa Lokal (.ecid): Menyediakan varian bahasa pemrograman yang 
+  sepenuhnya menggunakan Bahasa Indonesia untuk menghilangkan kendala bahasa 
+  Inggris bagi pemula lokal.
+- Ekosistem Terpadu (Unified Runtime): Berfungsi layaknya Bun—satu antarmuka 
+  CLI (`ec`) mampu menjalankan file native Easy Code sekaligus menjadi satu 
+  pintu eksekusi untuk berbagai bahasa pemrograman populer lainnya tanpa 
+  konfigurasi rumit.
+
+
+2. DUKUNGAN EKSTENSI FILE
+--------------------------------------------------------------------------------
+Runtime `ec` dirancang untuk mengenali dan mengeksekusi dua kelompok ekstensi 
+dalam satu lingkungan kerja:
+
+A. Native Easy Code
+   - .ec   : Bahasa utama Easy Code menggunakan kata kunci bahasa Inggris yang 
+             disederhanakan.
+   - .ecid : Varian Easy Code dengan kata kunci dan perintah sepenuhnya dalam 
+             Bahasa Indonesia.
+
+B. Ekstensi Multi-Runtime (Bahasa Populer)
+   - .js   : JavaScript
+   - .jsx  : JavaScript XML (React)
+   - .tsx  : TypeScript XML (React)
+   - .py   : Python
+   - .php  : PHP
+
+
+3. DESAIN SINTAKS & KONSEP INTI
+--------------------------------------------------------------------------------
+A. Penyederhanaan Perintah Dasar
+   Mengganti sintaks standar yang panjang di bahasa lain menjadi perintah 
+   pendek yang intuitif:
+   - Deklarasi Fungsi : Menggunakan kata kunci `fc` (singkatan dari function).
+   - Cetak Output     : Menggunakan `show` pada `.ec` (pengganti `print()` di 
+                        Python atau `console.log()` di JavaScript), serta 
+                        `tampilkan` pada `.ecid`.
+
+B. Fungsi Penyimpan Kode & Perintah (Command-Function)
+   Konsep unik pada `.ec` dan `.ecid` adalah `fc` tidak hanya berfungsi sebagai 
+   blok logika biasa, tetapi juga dapat membungkus perintah instan (command) 
+   atau nilai keluaran secara ringkas di dalamnya.
+
+   Contoh pada file .ec:
+   fc dunia("halo_world")
+   fc code1("show hello world")
+
+   Contoh padanan pada file .ecid:
+   fc dunia("halo_dunia")
+   fc kode1("tampilkan halo dunia")
+
+C. Eksekusi Spesifik via CLI (`ec appear`)
+   Pengguna dapat memanggil dan langsung memunculkan hasil dari fungsi tertentu 
+   lewat terminal tanpa harus mengeksekusi keseluruhan struktur program secara 
+   manual:
+   - Format Perintah : ec appear {function_name}
+   - Contoh          : Menjalankan `ec appear dunia` atau `ec appear code1` 
+                       akan langsung mengeksekusi isi perintah di dalam fungsi 
+                       tersebut dan menampilkan outputnya ke terminal.
+
+
+4. KAMUS KATA KUNCI (KEYWORD DICTIONARY: .ec vs .ecid)
+--------------------------------------------------------------------------------
+Pemetaan sintaks ringkas berbahasa Inggris (.ec) dengan padanan Bahasa 
+Indonesia (.ecid) agar keduanya memiliki struktur logika yang identik:
+
+[A. Dasar, Input & Output]
+- Cetak / Tampilkan   : `show` (.ec)  | `tampilkan` (.ecid)
+  Contoh              : show "Halo"   | tampilkan "Halo"
+- Input Pengguna      : `ask` (.ec)   | `tanya` (.ecid)
+  Contoh              : nama = ask "Nama?" | nama = tanya "Nama?"
+- Komentar            : `//` atau `note` (.ec) | `//` atau `catatan` (.ecid)
+- Impor File / Modul  : `use` (.ec)   | `pakai` (.ecid)
+  Contoh              : use "alat.ec" | pakai "alat.ecid"
+
+[B. Fungsi & Command-Function]
+- Deklarasi Fungsi    : `fc` (.ec)    | `fc` atau `fungsi` (.ecid)
+- Command-Function    : `fc nama("perintah")` (berlaku di .ec dan .ecid)
+- Panggil Fungsi      : `call` (.ec)  | `panggil` (.ecid)
+  Contoh              : call sapa()   | panggil sapa()
+- Kembalikan Nilai    : `give` (.ec)  | `beri` (.ecid)
+  Contoh              : give hasil    | beri hasil
+
+[C. Variabel, Tipe Data & Nilai]
+- Variabel Dinamis    : `set` atau langsung `=` (.ec) | `atur` atau `=` (.ecid)
+  Contoh              : set umur = 15 | atur umur = 15
+- Variabel Tetap      : `fix` (.ec)   | `tetap` (.ecid)
+  Contoh              : fix versi = 1.0 | tetap versi = 1.0
+- Nilai Boolean       : `true` / `false` (.ec) | `benar` / `salah` (.ecid)
+- Nilai Kosong (Null) : `empty` (.ec) | `kosong` (.ecid)
+
+[D. Logika & Percabangan]
+- Kondisi Jika        : `if` (.ec)    | `jika` (.ecid)
+- Kondisi Alternatif  : `elif` (.ec)  | `atau jika` (.ecid)
+- Kondisi Lainnya     : `else` (.ec)  | `lainnya` (.ecid)
+- Operator Logika     : `and`, `or`, `not` (.ec) | `dan`, `atau`, `bukan` (.ecid)
+
+[E. Perulangan (Looping)]
+- Ulangi N Kali       : `repeat` (.ec) | `ulangi` (.ecid)
+  Contoh              : repeat 5       | ulangi 5
+- Selama Kondisi      : `while` (.ec)  | `selama` (.ecid)
+  Contoh              : while hidup == true | selama hidup == benar
+- Setiap Item         : `each ... in` (.ec) | `setiap ... di` (.ecid)
+  Contoh              : each item in daftar | setiap item di daftar
+- Berhenti / Lewati   : `stop` / `skip` (.ec) | `henti` / `lewati` (.ecid)
+
+[F. Perintah Terminal (CLI `ec`)]
+- Jalankan File       : `ec run <nama_file>` (Alias ID: `ec jalankan <nama_file>`)
+                        Menjalankan file .ec, .ecid, .js, .jsx, .tsx, .py, .php.
+- Munculkan Fungsi    : `ec appear <nama_fc>` (Alias ID: `ec munculkan <nama_fc>`)
+                        Langsung mengeksekusi dan menampilkan isi `fc` tertentu.
+- Cek Daftar Fungsi   : `ec list <nama_file>` (Alias ID: `ec daftar <nama_file>`)
+                        Menampilkan daftar `fc` yang tersedia di dalam suatu file.
+
+
+5. PETA JALAN (ROADMAP) PENGEMBANGAN SISTEM
+--------------------------------------------------------------------------------
+1. Perancangan Spesifikasi Sintaks:
+   Menetapkan tata bahasa (grammar) resmi untuk `.ec` dan kamus terjemahan 
+   `.ecid`, termasuk aturan parsing untuk Command-Function (`fc`).
+2. Arsitektur Parser & Transpiler / Interpreter:
+   Menentukan mekanisme eksekusi file `.ec` dan `.ecid` (apakah di-transpile 
+   ke bahasa target seperti JS/Python atau dijalankan langsung oleh interpreter 
+   native, misalnya dibangun menggunakan Rust, Go, Zig, atau C++ layaknya Bun).
+3. Pengembangan CLI (`ec`):
+   Membangun antarmuka terminal untuk menangani eksekusi file standar dan 
+   sub-perintah khusus seperti `ec appear <nama_fungsi>`.
+4. Integrasi Multi-Runner:
+   Menghubungkan CLI `ec` dengan engine/runtime eksternal atau bundler bawaan 
+   agar ekstensi `.js`, `.jsx`, `.tsx`, `.py`, dan `.php` dapat dijalankan 
+   secara mulus dari satu perintah yang sama.
+================================================================================
