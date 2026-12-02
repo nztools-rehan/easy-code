@@ -1,0 +1,2 @@
+pakai "alat.ecid"
+tampilkan "Luas lingkaran:", luas_lingkaran(10)
