@@ -1,0 +1,15 @@
+catatan Program interaktif: tanya nama dan umur
+nama = tanya "Siapa namamu?"
+umur = tanya "Berapa umurmu?"
+
+fungsi sapa(siapa)
+    tampilkan "Halo,", siapa
+
+panggil sapa(nama)
+
+jika umur >= 17
+    tampilkan "Kamu sudah dewasa"
+atau jika umur >= 13
+    tampilkan "Kamu remaja"
+lainnya
+    tampilkan "Kamu masih anak-anak"
