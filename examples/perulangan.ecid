@@ -1,0 +1,17 @@
+catatan Perulangan di Easy Code
+tetap batas = 3
+
+ulangi 3
+    tampilkan "Halo!"
+
+setiap buah di ["apel", "pisang", "ceri"]
+    jika buah == "pisang"
+        lewati
+    tampilkan buah
+
+atur n = 0
+selama benar
+    n = n + 1
+    jika n > batas
+        henti
+    tampilkan "n =", n
