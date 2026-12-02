@@ -1,0 +1,30 @@
+{
+  "name": "easy-code",
+  "displayName": "Easy Code (ec)",
+  "description": "Syntax highlighting untuk Easy Code: .ec dan .ecid",
+  "version": "0.1.0",
+  "publisher": "easy-code",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ec",
+        "aliases": ["Easy Code", "ec"],
+        "extensions": [".ec"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ecid",
+        "aliases": ["Easy Code (Indonesia)", "ecid"],
+        "extensions": [".ecid"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      { "language": "ec", "scopeName": "source.ec", "path": "./syntaxes/ec.tmLanguage.json" },
+      { "language": "ecid", "scopeName": "source.ecid", "path": "./syntaxes/ecid.tmLanguage.json" }
+    ]
+  }
+}
