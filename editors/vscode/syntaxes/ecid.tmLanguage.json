@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Easy Code (.ecid)",
+  "scopeName": "source.ecid",
+  "patterns": [
+    {
+      "name": "comment.line.note.id",
+      "match": "^\\s*(?:catatan)\\b.*$"
+    },
+    {
+      "name": "comment.line.double-slash.id",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.id",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.id",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.id",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.id",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "match": "\\b(fungsi|fc)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.id"
+        },
+        "2": {
+          "name": "entity.name.function.id"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.id",
+      "match": "\\batau\\s+jika\\b"
+    },
+    {
+      "name": "keyword.control.id",
+      "match": "\\b(?:lainnya|lewati|selama|setiap|ulangi|henti|jika)\\b"
+    },
+    {
+      "name": "keyword.other.id",
+      "match": "\\b(?:tampilkan|panggil|pakai|tanya|tetap|atur|beri)\\b"
+    },
+    {
+      "name": "keyword.operator.word.id",
+      "match": "\\b(?:bukan|atau|dan|di)\\b"
+    },
+    {
+      "name": "constant.language.id",
+      "match": "\\b(?:kosong|benar|salah)\\b"
+    },
+    {
+      "name": "constant.numeric.id",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    {
+      "name": "entity.name.function.call.id",
+      "match": "\\b[^\\W\\d]\\w*(?=\\s*\\()"
+    }
+  ]
+}
