@@ -1,0 +1,17 @@
+catatan Command-Function: fc bisa menyimpan perintah instan
+fc dunia("halo_dunia")
+fc kode1("tampilkan halo dunia")
+
+catatan fungsi biasa dengan parameter
+fungsi tambah(a, b)
+    beri a + b
+
+panggil dunia()
+panggil kode1()
+tampilkan "2 + 3 =", tambah(2, 3)
+
+catatan Coba di terminal:
+catatan   ec munculkan dunia
+catatan   ec munculkan kode1
+catatan   ec munculkan tambah 10 5
+catatan   ec daftar examples/fungsi.ecid
