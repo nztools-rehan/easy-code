@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Easy Code (.ec)",
+  "scopeName": "source.ec",
+  "patterns": [
+    {
+      "name": "comment.line.note.en",
+      "match": "^\\s*(?:note)\\b.*$"
+    },
+    {
+      "name": "comment.line.double-slash.en",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.en",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.en",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.en",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.en",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "match": "\\b(fc)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.en"
+        },
+        "2": {
+          "name": "entity.name.function.en"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.en",
+      "match": "\\b(?:repeat|while|each|elif|else|skip|stop|if)\\b"
+    },
+    {
+      "name": "keyword.other.en",
+      "match": "\\b(?:call|give|show|ask|fix|set|use)\\b"
+    },
+    {
+      "name": "keyword.operator.word.en",
+      "match": "\\b(?:and|not|in|or)\\b"
+    },
+    {
+      "name": "constant.language.en",
+      "match": "\\b(?:empty|false|true)\\b"
+    },
+    {
+      "name": "constant.numeric.en",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    {
+      "name": "entity.name.function.call.en",
+      "match": "\\b[^\\W\\d]\\w*(?=\\s*\\()"
+    }
+  ]
+}
